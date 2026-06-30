@@ -1,0 +1,33 @@
+<?php
+
+namespace MOE\ImagePipeline\Exceptions;
+
+use RuntimeException;
+
+class ImagePipelineException extends RuntimeException
+{
+    public static function presetNotFound(string $name): self
+    {
+        return new self("Preset '{$name}' tidak ditemukan di config moe-image.presets.");
+    }
+
+    public static function invalidFormat(string $format): self
+    {
+        return new self("Format '{$format}' tidak didukung. Gunakan: webp, jpg, jpeg, png, avif.");
+    }
+
+    public static function invalidFit(string $fit): self
+    {
+        return new self("Fit '{$fit}' tidak didukung. Gunakan: cover, contain, scale-down, stretch.");
+    }
+
+    public static function noSource(): self
+    {
+        return new self('Tidak ada sumber gambar. Panggil ->fromFile() atau ->fromPath() dulu.');
+    }
+
+    public static function diskNotFound(string $disk): self
+    {
+        return new self("Disk '{$disk}' tidak terdaftar di config/filesystems.php.");
+    }
+}
