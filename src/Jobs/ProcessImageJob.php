@@ -7,6 +7,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use MOE\ImagePipeline\Support\FilenameGenerator;
 use MOE\ImagePipeline\Support\ImageProcessor;
@@ -42,13 +43,20 @@ class ProcessImageJob implements ShouldQueue
         $tempDisk = Storage::disk($this->payload['temp_disk']);
         $tempPath = $this->payload['temp_path'];
 
-        if (! $tempDisk->exists($tempPath)) {
-            return;
+        try {
+            $contents = $tempDisk->get($tempPath);
+        } catch (\Throwable $e) {
+            Log::warning('ProcessImageJob: temp file not found or unreadable', [
+                'temp_disk' => $this->payload['temp_disk'],
+                'temp_path' => $tempPath,
+                'error'     => $e->getMessage(),
+            ]);
+            throw $e;
         }
 
         // Salin ke file lokal sementara supaya bisa di-decode by path
         $tmpLocal = tempnam(sys_get_temp_dir(), 'moe-img-');
-        file_put_contents($tmpLocal, $tempDisk->get($tempPath));
+        file_put_contents($tmpLocal, $contents);
 
         try {
             $target = Storage::disk($this->payload['target_disk']);

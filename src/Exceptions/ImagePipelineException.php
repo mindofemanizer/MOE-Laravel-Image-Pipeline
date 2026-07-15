@@ -30,4 +30,14 @@ class ImagePipelineException extends RuntimeException
     {
         return new self("Disk '{$disk}' tidak terdaftar di config/filesystems.php.");
     }
+
+    public static function diskWriteFailed(string $path): self
+    {
+        return new self("Gagal menulis file '{$path}' ke disk.");
+    }
+
+    public static function invalidUpload(): self
+    {
+        return new self('Upload file tidak valid atau gagal diupload.');
+    }
 }

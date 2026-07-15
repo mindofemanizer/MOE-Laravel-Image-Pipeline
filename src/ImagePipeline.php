@@ -162,6 +162,10 @@ class ImagePipeline
      */
     public function store(UploadedFile|string $source, string $directory): string|array
     {
+        if ($source instanceof UploadedFile && ! $source->isValid()) {
+            throw ImagePipelineException::invalidUpload();
+        }
+
         $sourcePath = $source instanceof UploadedFile ? $source->getRealPath() : $source;
         $originalName = $source instanceof UploadedFile ? $source->getClientOriginalName() : basename($source);
 
@@ -214,7 +218,9 @@ class ImagePipeline
         $mainName   = $namer->make($mainExt, $originalName);
         $mainPath   = $directory ? $directory . '/' . $mainName : $mainName;
 
-        $disk->put($mainPath, $mainBinary);
+        if (! $disk->put($mainPath, $mainBinary)) {
+            throw ImagePipelineException::diskWriteFailed($mainPath);
+        }
 
         if (empty($this->conversions)) {
             return $mainPath;
@@ -227,7 +233,9 @@ class ImagePipeline
             $ext    = ImageProcessor::extensionFor($convOpts['format'] ?? 'webp');
             $name   = $namer->make($ext, $originalName, $convName);
             $path   = $directory ? $directory . '/' . $name : $name;
-            $disk->put($path, $binary);
+            if (! $disk->put($path, $binary)) {
+                throw ImagePipelineException::diskWriteFailed($path);
+            }
             $result[$convName] = $path;
         }
 

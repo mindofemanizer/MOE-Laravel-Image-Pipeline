@@ -26,10 +26,11 @@ class ImageProcessor
     {
         $image = Image::decodePath($sourcePath);
 
-        // 1. Auto-rotate sesuai EXIF orientation (Intervention v3 default true on decode)
-        // 2. Strip metadata otomatis ketika encode (Intervention v3 default behavior)
+        if (! empty($opts['auto_rotate'])) {
+            $image->orient();
+        }
 
-        // 3. Resize sesuai fit
+        // 1. Resize sesuai fit
         $this->applyFit($image, $opts);
 
         // 4. Watermark
@@ -139,12 +140,13 @@ class ImageProcessor
         $format  = strtolower($opts['format']  ?? 'webp');
         $quality = (int) ($opts['quality'] ?? 80);
         $quality = max(0, min(100, $quality));
+        $strip   = ! empty($opts['strip_metadata']);
 
         $encoder = match ($format) {
-            'webp'        => new WebpEncoder(quality: $quality),
-            'jpg', 'jpeg' => new JpegEncoder(quality: $quality),
+            'webp'        => new WebpEncoder(quality: $quality, strip: $strip),
+            'jpg', 'jpeg' => new JpegEncoder(quality: $quality, strip: $strip),
             'png'         => new PngEncoder(),
-            'avif'        => new AvifEncoder(quality: $quality),
+            'avif'        => new AvifEncoder(quality: $quality, strip: $strip),
             default       => throw ImagePipelineException::invalidFormat($format),
         };
 
