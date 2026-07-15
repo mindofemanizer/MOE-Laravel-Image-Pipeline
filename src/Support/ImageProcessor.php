@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace MOE\ImagePipeline\Support;
 
 use Illuminate\Http\UploadedFile;
@@ -8,7 +10,8 @@ use Intervention\Image\Encoders\AvifEncoder;
 use Intervention\Image\Encoders\JpegEncoder;
 use Intervention\Image\Encoders\PngEncoder;
 use Intervention\Image\Encoders\WebpEncoder;
-use Intervention\Image\Laravel\Facades\Image;
+use Intervention\Image\Image;
+use Intervention\Image\Laravel\Facades\Image as ImageFacade;
 use MOE\ImagePipeline\Exceptions\ImagePipelineException;
 
 /**
@@ -24,7 +27,7 @@ class ImageProcessor
      */
     public function process(string $sourcePath, array $opts): string
     {
-        $image = Image::decodePath($sourcePath);
+        $image = ImageFacade::decodePath($sourcePath);
 
         if (! empty($opts['auto_rotate'])) {
             $image->orient();
@@ -47,7 +50,7 @@ class ImageProcessor
         return $this->process($file->getRealPath(), $opts);
     }
 
-    private function applyFit($image, array $opts): void
+    private function applyFit(Image $image, array $opts): void
     {
         $w   = $opts['width']  ?? null;
         $h   = $opts['height'] ?? null;
@@ -83,7 +86,7 @@ class ImageProcessor
         }
     }
 
-    private function applyWatermark($image, array $wm): void
+    private function applyWatermark(Image $image, array $wm): void
     {
         // Image watermark
         if (! empty($wm['image']) && is_file($wm['image'])) {
@@ -113,7 +116,7 @@ class ImageProcessor
         }
     }
 
-    private function textX($image, array $wm): int
+    private function textX(Image $image, array $wm): int
     {
         $pos    = $wm['position'] ?? 'bottom-right';
         $margin = $wm['margin']   ?? 16;
@@ -124,7 +127,7 @@ class ImageProcessor
         return (int) ($w / 2);
     }
 
-    private function textY($image, array $wm): int
+    private function textY(Image $image, array $wm): int
     {
         $pos    = $wm['position'] ?? 'bottom-right';
         $margin = $wm['margin']   ?? 16;
@@ -135,7 +138,7 @@ class ImageProcessor
         return (int) ($h / 2);
     }
 
-    private function encode($image, array $opts): string
+    private function encode(Image $image, array $opts): string
     {
         $format  = strtolower($opts['format']  ?? 'webp');
         $quality = (int) ($opts['quality'] ?? 80);

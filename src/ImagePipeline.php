@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace MOE\ImagePipeline;
 
 use Illuminate\Contracts\Config\Repository as ConfigRepository;
@@ -248,7 +250,11 @@ class ImagePipeline
         $tempPrefix = rtrim($this->config->get('moe-image.queue.temp_prefix', 'moe-image-tmp/'), '/');
         $tempName = $tempPrefix . '/' . time() . '_' . bin2hex(random_bytes(8));
 
-        $this->filesystem->disk($tempDisk)->put($tempName, file_get_contents($sourcePath));
+        $contents = @file_get_contents($sourcePath);
+        if ($contents === false) {
+            throw ImagePipelineException::noSource();
+        }
+        $this->filesystem->disk($tempDisk)->put($tempName, $contents);
 
         $payload = [
             'temp_disk'    => $tempDisk,

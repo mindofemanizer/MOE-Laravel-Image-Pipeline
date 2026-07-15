@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace MOE\ImagePipeline\Facades;
 
 use Illuminate\Support\Facades\Facade;
@@ -35,7 +37,7 @@ class MoeImage extends Facade
      * Setiap call ke facade harus mendapatkan instance baru,
      * supaya chain state tidak bocor antar request.
      */
-    public static function getFacadeRoot()
+    public static function getFacadeRoot(): ?object
     {
         return static::$app->make(static::getFacadeAccessor());
     }

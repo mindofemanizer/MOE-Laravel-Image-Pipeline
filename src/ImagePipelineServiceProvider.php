@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace MOE\ImagePipeline;
 
 use Illuminate\Support\ServiceProvider;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace MOE\ImagePipeline\Jobs;
 
 use Illuminate\Bus\Queueable;
@@ -34,12 +36,17 @@ class ProcessImageJob implements ShouldQueue
      *   conversions: array<string,array>
      * }  $payload
      */
-    public function __construct(public array $payload)
+    public function __construct(public array $payload): void
     {
     }
 
     public function handle(ImageProcessor $processor): void
     {
+        if (! isset($this->payload['temp_disk'], $this->payload['temp_path'])) {
+            Log::error('ProcessImageJob: missing temp_disk or temp_path in payload');
+            return;
+        }
+
         $tempDisk = Storage::disk($this->payload['temp_disk']);
         $tempPath = $this->payload['temp_path'];
 
