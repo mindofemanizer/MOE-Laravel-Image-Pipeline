@@ -10,6 +10,9 @@ use MOE\ImagePipeline\Support\PresetManager;
 
 class ImagePipelineServiceProvider extends ServiceProvider
 {
+    /**
+     * @return void
+     */
     public function register(): void
     {
         $this->mergeConfigFrom(__DIR__ . '/../config/moe-image.php', 'moe-image');
@@ -23,6 +26,7 @@ class ImagePipelineServiceProvider extends ServiceProvider
         // Bind 'moe.image.pipeline' sebagai factory — selalu instance baru
         // supaya chain state per-call bersih.
         $this->app->bind('moe.image.pipeline', function ($app) {
+
             return new ImagePipeline(
                 $app->make('config'),
                 $app->make('filesystem'),
@@ -34,6 +38,9 @@ class ImagePipelineServiceProvider extends ServiceProvider
         $this->app->bind(ImagePipeline::class, fn ($app) => $app->make('moe.image.pipeline'));
     }
 
+    /**
+     * @return void
+     */
     public function boot(): void
     {
         if ($this->app->runningInConsole()) {
@@ -45,6 +52,10 @@ class ImagePipelineServiceProvider extends ServiceProvider
         $this->registerBladeDirective();
     }
 
+    /**
+     * @param string $file
+     * @return string
+     */
     protected function configPath(string $file): string
     {
         return function_exists('config_path')
@@ -52,17 +63,25 @@ class ImagePipelineServiceProvider extends ServiceProvider
             : $this->app->basePath('config/' . $file);
     }
 
+    /**
+     * @return void
+     */
     protected function registerBladeDirective(): void
     {
         if (! $this->app->bound('blade.compiler')) {
+
             return;
         }
 
         $this->app['blade.compiler']->directive('moeImage', function ($expression) {
+
             return "<?php echo \\MOE\\ImagePipeline\\Support\\BladeHelper::url({$expression}); ?>";
         });
     }
 
+    /**
+     * @return array<int, string>
+     */
     public function provides(): array
     {
         return [

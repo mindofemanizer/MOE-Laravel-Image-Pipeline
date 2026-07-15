@@ -53,11 +53,15 @@ class ImagePipeline
     // Chainable setters
     // ─────────────────────────────────────────────────────────────
 
+    /**
+     * @param string $name
+     * @return self
+     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
+     */
     public function preset(string $name): self
     {
         $resolved = $this->presets->resolve($name);
 
-        // Conversions tergabung dari preset
         if (! empty($resolved['conversions']) && is_array($resolved['conversions'])) {
             foreach ($resolved['conversions'] as $convName => $convOpts) {
                 $this->conversions[$convName] = $this->presets->mergeWithDefaults($convOpts);
@@ -70,18 +74,33 @@ class ImagePipeline
         return $this;
     }
 
+    /**
+     * @param int $px
+     * @return self
+     */
     public function width(int $px): self
     {
         $this->opts['width'] = $px;
+
         return $this;
     }
 
+    /**
+     * @param int $px
+     * @return self
+     */
     public function height(int $px): self
     {
         $this->opts['height'] = $px;
+
         return $this;
     }
 
+    /**
+     * @param string $fit
+     * @return self
+     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
+     */
     public function fit(string $fit): self
     {
         $allowed = ['cover', 'contain', 'scale-down', 'stretch'];
@@ -89,31 +108,52 @@ class ImagePipeline
             throw ImagePipelineException::invalidFit($fit);
         }
         $this->opts['fit'] = $fit;
+
         return $this;
     }
 
+    /**
+     * @param int $q
+     * @return self
+     */
     public function quality(int $q): self
     {
         $this->opts['quality'] = max(0, min(100, $q));
+
         return $this;
     }
 
+    /**
+     * @param string $fmt
+     * @return self
+     */
     public function format(string $fmt): self
     {
         $this->opts['format'] = strtolower($fmt);
+
         return $this;
     }
 
+    /**
+     * @param string $disk
+     * @return self
+     */
     public function disk(string $disk): self
     {
         $this->disk = $disk;
+
         return $this;
     }
 
+    /**
+     * @param array|bool $cfg
+     * @return self
+     */
     public function watermark(array|bool $cfg = true): self
     {
         if ($cfg === false) {
             $this->opts['watermark'] = ['enabled' => false];
+
             return $this;
         }
 
@@ -125,29 +165,51 @@ class ImagePipeline
         return $this;
     }
 
+    /**
+     * @param bool $strip
+     * @return self
+     */
     public function stripMetadata(bool $strip = true): self
     {
         $this->opts['strip_metadata'] = $strip;
+
         return $this;
     }
 
+    /**
+     * @param bool $rotate
+     * @return self
+     */
     public function autoRotate(bool $rotate = true): self
     {
         $this->opts['auto_rotate'] = $rotate;
+
         return $this;
     }
 
+    /**
+     * @param string $name
+     * @param array $opts
+     * @return self
+     */
     public function withConversion(string $name, array $opts): self
     {
         $this->conversions[$name] = $this->presets->mergeWithDefaults($opts);
+
         return $this;
     }
 
+    /**
+     * @param string|null $queue
+     * @param string|null $connection
+     * @return self
+     */
     public function onQueue(?string $queue = null, ?string $connection = null): self
     {
         $this->queue = true;
         $this->queueName = $queue ?? $this->config->get('moe-image.queue.queue', 'default');
         $this->queueConnection = $connection ?? $this->config->get('moe-image.queue.connection');
+
         return $this;
     }
 
@@ -161,6 +223,7 @@ class ImagePipeline
      * @param  UploadedFile|string  $source  UploadedFile atau path absolute
      * @param  string  $directory  prefix folder di disk (mis. "products/abc")
      * @return string|array<string,string>  path tunggal atau ['main'=>..., 'thumb'=>...]
+     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
      */
     public function store(UploadedFile|string $source, string $directory): string|array
     {
@@ -175,6 +238,7 @@ class ImagePipeline
         $opts = $this->presets->mergeWithDefaults($this->opts);
 
         if ($this->queue) {
+
             return $this->dispatchQueue($sourcePath, $originalName, $directory, $opts);
         }
 
@@ -183,16 +247,23 @@ class ImagePipeline
 
     /**
      * Hanya proses ke binary string, tanpa simpan. Berguna untuk testing / preview.
+     *
+     * @param UploadedFile|string $source
+     * @return string
+     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
      */
     public function process(UploadedFile|string $source): string
     {
         $sourcePath = $source instanceof UploadedFile ? $source->getRealPath() : $source;
         $opts = $this->presets->mergeWithDefaults($this->opts);
+
         return $this->processor->process($sourcePath, $opts);
     }
 
     /**
      * Mengembalikan opts saat ini (debug helper).
+     *
+     * @return array<string, mixed>
      */
     public function toArray(): array
     {
@@ -208,6 +279,16 @@ class ImagePipeline
     // Internal
     // ─────────────────────────────────────────────────────────────
 
+    /**
+     * Proses sinkron: resize + encode + simpan ke disk.
+     *
+     * @param string $sourcePath
+     * @param string $originalName
+     * @param string $directory
+     * @param array $opts
+     * @return string|array<int, string>
+     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
+     */
     protected function processSync(string $sourcePath, string $originalName, string $directory, array $opts): string|array
     {
         $disk = $this->resolveDisk();
@@ -225,6 +306,7 @@ class ImagePipeline
         }
 
         if (empty($this->conversions)) {
+
             return $mainPath;
         }
 
@@ -244,6 +326,16 @@ class ImagePipeline
         return $result;
     }
 
+    /**
+     * Simpan sumber ke temp disk & dispatch job antrian.
+     *
+     * @param string $sourcePath
+     * @param string $originalName
+     * @param string $directory
+     * @param array $opts
+     * @return array<string, mixed>
+     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
+     */
     protected function dispatchQueue(string $sourcePath, string $originalName, string $directory, array $opts): array
     {
         $tempDisk = $this->config->get('moe-image.queue.temp_disk', 'local');
@@ -283,12 +375,23 @@ class ImagePipeline
         ];
     }
 
+    /**
+     * Resolve disk target berdasarkan opsi / config default.
+     *
+     * @return \Illuminate\Contracts\Filesystem\Filesystem
+     */
     protected function resolveDisk()
     {
         $name = $this->disk ?? $this->config->get('moe-image.default_disk');
+
         return $this->filesystem->disk($name);
     }
 
+    /**
+     * Buat instance FilenameGenerator dari config naming.
+     *
+     * @return FilenameGenerator
+     */
     protected function makeNamer(): FilenameGenerator
     {
         return new FilenameGenerator(

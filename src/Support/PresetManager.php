@@ -12,10 +12,17 @@ use MOE\ImagePipeline\Exceptions\ImagePipelineException;
  */
 class PresetManager
 {
+    /**
+     * @return void
+     */
     public function __construct(protected ConfigRepository $config)
     {
     }
 
+    /**
+     * @param string $name
+     * @return bool
+     */
     public function has(string $name): bool
     {
         return (bool) $this->config->get("moe-image.presets.{$name}");
@@ -23,6 +30,10 @@ class PresetManager
 
     /**
      * Resolve preset menjadi array opsi siap pakai (sudah merged dengan defaults & watermark global).
+     *
+     * @param string $name
+     * @return array
+     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
      */
     public function resolve(string $name): array
     {
@@ -37,6 +48,9 @@ class PresetManager
 
     /**
      * Merge sebuah array opsi mentah dengan defaults global.
+     *
+     * @param array $opts
+     * @return array
      */
     public function mergeWithDefaults(array $opts): array
     {
@@ -60,6 +74,9 @@ class PresetManager
 
     /**
      * Ambil array conversions dari preset (atau dari opsi ad-hoc).
+     *
+     * @param array $opts
+     * @return array
      */
     public function conversions(array $opts): array
     {

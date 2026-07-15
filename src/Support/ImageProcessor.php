@@ -23,7 +23,10 @@ use MOE\ImagePipeline\Exceptions\ImagePipelineException;
 class ImageProcessor
 {
     /**
-     * @param  array  $opts  options dari pipeline (width, height, fit, format, quality, watermark, ...)
+     * @param string $sourcePath
+     * @param array $opts options dari pipeline (width, height, fit, format, quality, watermark, ...)
+     * @return string
+     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
      */
     public function process(string $sourcePath, array $opts): string
     {
@@ -45,11 +48,22 @@ class ImageProcessor
         return $this->encode($image, $opts);
     }
 
+    /**
+     * @param UploadedFile $file
+     * @param array $opts
+     * @return string
+     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
+     */
     public function processUploadedFile(UploadedFile $file, array $opts): string
     {
         return $this->process($file->getRealPath(), $opts);
     }
 
+    /**
+     * @param Image $image
+     * @param array $opts
+     * @return void
+     */
     private function applyFit(Image $image, array $opts): void
     {
         $w   = $opts['width']  ?? null;
@@ -57,6 +71,7 @@ class ImageProcessor
         $fit = $opts['fit']    ?? 'scale-down';
 
         if (! $w && ! $h) {
+
             return;
         }
 
@@ -86,6 +101,11 @@ class ImageProcessor
         }
     }
 
+    /**
+     * @param Image $image
+     * @param array $wm
+     * @return void
+     */
     private function applyWatermark(Image $image, array $wm): void
     {
         // Image watermark
@@ -97,6 +117,7 @@ class ImageProcessor
                 $wm['margin']   ?? 16,
                 $wm['opacity']  ?? 60
             );
+
             return;
         }
 
@@ -116,6 +137,11 @@ class ImageProcessor
         }
     }
 
+    /**
+     * @param Image $image
+     * @param array $wm
+     * @return int
+     */
     private function textX(Image $image, array $wm): int
     {
         $pos    = $wm['position'] ?? 'bottom-right';
@@ -124,9 +150,15 @@ class ImageProcessor
 
         if (Str::contains($pos, 'right')) return $w - $margin;
         if (Str::contains($pos, 'left'))  return $margin;
+
         return (int) ($w / 2);
     }
 
+    /**
+     * @param Image $image
+     * @param array $wm
+     * @return int
+     */
     private function textY(Image $image, array $wm): int
     {
         $pos    = $wm['position'] ?? 'bottom-right';
@@ -135,9 +167,16 @@ class ImageProcessor
 
         if (Str::contains($pos, 'bottom')) return $h - $margin;
         if (Str::contains($pos, 'top'))    return $margin;
+
         return (int) ($h / 2);
     }
 
+    /**
+     * @param Image $image
+     * @param array $opts
+     * @return string
+     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
+     */
     private function encode(Image $image, array $opts): string
     {
         $format  = strtolower($opts['format']  ?? 'webp');
@@ -156,6 +195,10 @@ class ImageProcessor
         return (string) $image->encode($encoder);
     }
 
+    /**
+     * @param string $format
+     * @return string
+     */
     public static function extensionFor(string $format): string
     {
         return match (strtolower($format)) {

@@ -26,24 +26,21 @@ class ProcessImageJob implements ShouldQueue
     public int $timeout = 120;
 
     /**
-     * @param  array{
-     *   temp_disk: string,
-     *   temp_path: string,
-     *   target_disk: string,
-     *   directory: string,
-     *   original: string,
-     *   opts: array,
-     *   conversions: array<string,array>
-     * }  $payload
+     * @param array $payload
      */
-    public function __construct(public array $payload): void
+    public function __construct(public array $payload)
     {
     }
 
+    /**
+     * @param ImageProcessor $processor
+     * @return void
+     */
     public function handle(ImageProcessor $processor): void
     {
         if (! isset($this->payload['temp_disk'], $this->payload['temp_path'])) {
             Log::error('ProcessImageJob: missing temp_disk or temp_path in payload');
+
             return;
         }
 

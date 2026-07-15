@@ -25,10 +25,19 @@ class FilenameGenerator
 
     protected ?string $cachedFallbackHash = null;
 
+    /**
+     * @return void
+     */
     public function __construct(protected string $pattern, protected string $separator = '_')
     {
     }
 
+    /**
+     * @param string $ext
+     * @param string|null $originalName
+     * @param string|null $conversion
+     * @return string
+     */
     public function make(string $ext, ?string $originalName = null, ?string $conversion = null): string
     {
         $vars = [
