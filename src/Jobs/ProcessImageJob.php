@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MOE\ImagePipeline\Jobs;
+namespace Moe\ImagePipeline\Jobs;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -11,8 +11,8 @@ use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
-use MOE\ImagePipeline\Support\FilenameGenerator;
-use MOE\ImagePipeline\Support\ImageProcessor;
+use Moe\ImagePipeline\Support\FilenameGenerator;
+use Moe\ImagePipeline\Support\ImageProcessor;
 
 class ProcessImageJob implements ShouldQueue
 {

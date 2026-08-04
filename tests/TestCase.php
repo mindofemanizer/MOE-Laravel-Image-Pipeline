@@ -1,8 +1,8 @@
 <?php
 
-namespace MOE\ImagePipeline\Tests;
+namespace Moe\ImagePipeline\Tests;
 
-use MOE\ImagePipeline\ImagePipelineServiceProvider;
+use Moe\ImagePipeline\ImagePipelineServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 
 abstract class TestCase extends Orchestra
@@ -18,7 +18,7 @@ abstract class TestCase extends Orchestra
     protected function getPackageAliases($app): array
     {
         return [
-            'MoeImage' => \MOE\ImagePipeline\Facades\MoeImage::class,
+            'MoeImage' => \Moe\ImagePipeline\Facades\MoeImage::class,
         ];
     }
 

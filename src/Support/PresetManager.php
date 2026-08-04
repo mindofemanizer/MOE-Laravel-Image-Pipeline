@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace MOE\ImagePipeline\Support;
+namespace Moe\ImagePipeline\Support;
 
 use Illuminate\Contracts\Config\Repository as ConfigRepository;
-use MOE\ImagePipeline\Exceptions\ImagePipelineException;
+use Moe\ImagePipeline\Exceptions\ImagePipelineException;
 
 /**
  * Resolve preset name → array opsi, merge dengan defaults.
@@ -33,7 +33,7 @@ class PresetManager
      *
      * @param string $name
      * @return array
-     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
+     * @throws \Moe\ImagePipeline\Exceptions\ImagePipelineException
      */
     public function resolve(string $name): array
     {

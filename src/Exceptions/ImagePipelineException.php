@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MOE\ImagePipeline\Exceptions;
+namespace Moe\ImagePipeline\Exceptions;
 
 use RuntimeException;
 

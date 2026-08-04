@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace MOE\ImagePipeline;
+namespace Moe\ImagePipeline;
 
 use Illuminate\Support\ServiceProvider;
-use MOE\ImagePipeline\Support\ImageProcessor;
-use MOE\ImagePipeline\Support\PresetManager;
+use Moe\ImagePipeline\Support\ImageProcessor;
+use Moe\ImagePipeline\Support\PresetManager;
 
 class ImagePipelineServiceProvider extends ServiceProvider
 {
@@ -75,7 +75,7 @@ class ImagePipelineServiceProvider extends ServiceProvider
 
         $this->app['blade.compiler']->directive('moeImage', function ($expression) {
 
-            return "<?php echo \\MOE\\ImagePipeline\\Support\\BladeHelper::url({$expression}); ?>";
+            return "<?php echo \\Moe\\ImagePipeline\\Support\\BladeHelper::url({$expression}); ?>";
         });
     }
 

@@ -35,21 +35,21 @@
     },
     "autoload": {
         "psr-4": {
-            "MOE\\ImagePipeline\\": "src/"
+            "Moe\\ImagePipeline\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "MOE\\ImagePipeline\\Tests\\": "tests/"
+            "Moe\\ImagePipeline\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "MOE\\ImagePipeline\\ImagePipelineServiceProvider"
+                "Moe\\ImagePipeline\\ImagePipelineServiceProvider"
             ],
             "aliases": {
-                "MoeImage": "MOE\\ImagePipeline\\Facades\\MoeImage"
+                "MoeImage": "Moe\\ImagePipeline\\Facades\\MoeImage"
             }
         }
     },

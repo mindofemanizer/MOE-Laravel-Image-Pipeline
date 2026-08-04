@@ -1,10 +1,10 @@
 <?php
 
-namespace MOE\ImagePipeline\Tests\Unit;
+namespace Moe\ImagePipeline\Tests\Unit;
 
-use MOE\ImagePipeline\Exceptions\ImagePipelineException;
-use MOE\ImagePipeline\Support\PresetManager;
-use MOE\ImagePipeline\Tests\TestCase;
+use Moe\ImagePipeline\Exceptions\ImagePipelineException;
+use Moe\ImagePipeline\Support\PresetManager;
+use Moe\ImagePipeline\Tests\TestCase;
 
 class PresetManagerTest extends TestCase
 {

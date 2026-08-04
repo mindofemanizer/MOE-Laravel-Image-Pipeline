@@ -1,9 +1,9 @@
 <?php
 
-namespace MOE\ImagePipeline\Tests\Unit;
+namespace Moe\ImagePipeline\Tests\Unit;
 
-use MOE\ImagePipeline\Support\FilenameGenerator;
-use MOE\ImagePipeline\Tests\TestCase;
+use Moe\ImagePipeline\Support\FilenameGenerator;
+use Moe\ImagePipeline\Tests\TestCase;
 
 class FilenameGeneratorTest extends TestCase
 {

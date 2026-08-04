@@ -60,7 +60,7 @@ php artisan vendor:publish --tag=moe-image-config
 ## Quick Start
 
 ```php
-use MOE\ImagePipeline\Facades\MoeImage;
+use Moe\ImagePipeline\Facades\MoeImage;
 
 // Pakai preset
 $path = MoeImage::preset('avatar')

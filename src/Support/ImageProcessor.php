@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MOE\ImagePipeline\Support;
+namespace Moe\ImagePipeline\Support;
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
@@ -12,7 +12,7 @@ use Intervention\Image\Encoders\PngEncoder;
 use Intervention\Image\Encoders\WebpEncoder;
 use Intervention\Image\Image;
 use Intervention\Image\Laravel\Facades\Image as ImageFacade;
-use MOE\ImagePipeline\Exceptions\ImagePipelineException;
+use Moe\ImagePipeline\Exceptions\ImagePipelineException;
 
 /**
  * Image processor — eksekusi resize, watermark, encode.
@@ -26,7 +26,7 @@ class ImageProcessor
      * @param string $sourcePath
      * @param array $opts options dari pipeline (width, height, fit, format, quality, watermark, ...)
      * @return string
-     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
+     * @throws \Moe\ImagePipeline\Exceptions\ImagePipelineException
      */
     public function process(string $sourcePath, array $opts): string
     {
@@ -52,7 +52,7 @@ class ImageProcessor
      * @param UploadedFile $file
      * @param array $opts
      * @return string
-     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
+     * @throws \Moe\ImagePipeline\Exceptions\ImagePipelineException
      */
     public function processUploadedFile(UploadedFile $file, array $opts): string
     {
@@ -175,7 +175,7 @@ class ImageProcessor
      * @param Image $image
      * @param array $opts
      * @return string
-     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
+     * @throws \Moe\ImagePipeline\Exceptions\ImagePipelineException
      */
     private function encode(Image $image, array $opts): string
     {

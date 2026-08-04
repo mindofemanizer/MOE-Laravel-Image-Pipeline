@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace MOE\ImagePipeline;
+namespace Moe\ImagePipeline;
 
 use Illuminate\Contracts\Config\Repository as ConfigRepository;
 use Illuminate\Contracts\Filesystem\Factory as FilesystemFactory;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Bus;
-use MOE\ImagePipeline\Exceptions\ImagePipelineException;
-use MOE\ImagePipeline\Jobs\ProcessImageJob;
-use MOE\ImagePipeline\Support\FilenameGenerator;
-use MOE\ImagePipeline\Support\ImageProcessor;
-use MOE\ImagePipeline\Support\PresetManager;
+use Moe\ImagePipeline\Exceptions\ImagePipelineException;
+use Moe\ImagePipeline\Jobs\ProcessImageJob;
+use Moe\ImagePipeline\Support\FilenameGenerator;
+use Moe\ImagePipeline\Support\ImageProcessor;
+use Moe\ImagePipeline\Support\PresetManager;
 
 /**
  * Chainable image pipeline.
@@ -56,7 +56,7 @@ class ImagePipeline
     /**
      * @param string $name
      * @return self
-     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
+     * @throws \Moe\ImagePipeline\Exceptions\ImagePipelineException
      */
     public function preset(string $name): self
     {
@@ -99,7 +99,7 @@ class ImagePipeline
     /**
      * @param string $fit
      * @return self
-     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
+     * @throws \Moe\ImagePipeline\Exceptions\ImagePipelineException
      */
     public function fit(string $fit): self
     {
@@ -223,7 +223,7 @@ class ImagePipeline
      * @param  UploadedFile|string  $source  UploadedFile atau path absolute
      * @param  string  $directory  prefix folder di disk (mis. "products/abc")
      * @return string|array<string,string>  path tunggal atau ['main'=>..., 'thumb'=>...]
-     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
+     * @throws \Moe\ImagePipeline\Exceptions\ImagePipelineException
      */
     public function store(UploadedFile|string $source, string $directory): string|array
     {
@@ -250,7 +250,7 @@ class ImagePipeline
      *
      * @param UploadedFile|string $source
      * @return string
-     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
+     * @throws \Moe\ImagePipeline\Exceptions\ImagePipelineException
      */
     public function process(UploadedFile|string $source): string
     {
@@ -287,7 +287,7 @@ class ImagePipeline
      * @param string $directory
      * @param array $opts
      * @return string|array<int, string>
-     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
+     * @throws \Moe\ImagePipeline\Exceptions\ImagePipelineException
      */
     protected function processSync(string $sourcePath, string $originalName, string $directory, array $opts): string|array
     {
@@ -334,7 +334,7 @@ class ImagePipeline
      * @param string $directory
      * @param array $opts
      * @return array<string, mixed>
-     * @throws \MOE\ImagePipeline\Exceptions\ImagePipelineException
+     * @throws \Moe\ImagePipeline\Exceptions\ImagePipelineException
      */
     protected function dispatchQueue(string $sourcePath, string $originalName, string $directory, array $opts): array
     {

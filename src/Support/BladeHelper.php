@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MOE\ImagePipeline\Support;
+namespace Moe\ImagePipeline\Support;
 
 use Illuminate\Support\Facades\Storage;
 

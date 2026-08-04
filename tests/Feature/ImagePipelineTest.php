@@ -1,10 +1,10 @@
 <?php
 
-namespace MOE\ImagePipeline\Tests\Feature;
+namespace Moe\ImagePipeline\Tests\Feature;
 
 use Illuminate\Support\Facades\Storage;
-use MOE\ImagePipeline\Facades\MoeImage;
-use MOE\ImagePipeline\Tests\TestCase;
+use Moe\ImagePipeline\Facades\MoeImage;
+use Moe\ImagePipeline\Tests\TestCase;
 
 class ImagePipelineTest extends TestCase
 {
