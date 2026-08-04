@@ -1,4 +1,4 @@
-﻿{
+{
     "name":  "moe/laravel-image-pipeline",
     "description":  "Pipeline kompresi \u0026 transformasi gambar untuk Laravel â€” preset-driven, queue-aware, multi-conversion. Dibuat oleh MOE (MindOfEmanizer).",
     "type":  "library",
