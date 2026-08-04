@@ -1,68 +1,72 @@
-{
-    "name": "moe/laravel-image-pipeline",
-    "description": "Pipeline kompresi & transformasi gambar untuk Laravel — preset-driven, queue-aware, multi-conversion. Dibuat oleh MOE (MindOfEmanizer).",
-    "type": "library",
-    "license": "MIT",
-    "keywords": [
-        "laravel",
-        "image",
-        "pipeline",
-        "compression",
-        "webp",
-        "intervention",
-        "moe"
-    ],
-    "homepage": "https://github.com/mindofemanizer/MOE-Laravel-Image-Pipeline",
-    "authors": [
-        {
-            "name": "MindOfEmanizer",
-            "email": "hello@mindofemanizer.com",
-            "role": "Developer"
-        }
-    ],
-    "support": {
-        "issues": "https://github.com/mindofemanizer/MOE-Laravel-Image-Pipeline/issues",
-        "source": "https://github.com/mindofemanizer/MOE-Laravel-Image-Pipeline"
-    },
-    "require": {
-        "php": "^8.2",
-        "illuminate/contracts": "^11.0|^12.0|^13.0",
-        "illuminate/support": "^11.0|^12.0|^13.0",
-        "illuminate/filesystem": "^11.0|^12.0|^13.0",
-        "illuminate/bus": "^11.0|^12.0|^13.0",
-        "intervention/image-laravel": "^1.5|^4.0"
-    },
-    "require-dev": {
-        "orchestra/testbench": "^9.0|^10.0",
-        "phpunit/phpunit": "^11.0|^12.0",
-        "mockery/mockery": "^1.6"
-    },
-    "autoload": {
-        "psr-4": {
-            "Moe\\ImagePipeline\\": "src/"
-        }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "Moe\\ImagePipeline\\Tests\\": "tests/"
-        }
-    },
-    "extra": {
-        "laravel": {
-            "providers": [
-                "Moe\\ImagePipeline\\ImagePipelineServiceProvider"
-            ],
-            "aliases": {
-                "MoeImage": "Moe\\ImagePipeline\\Facades\\MoeImage"
-            }
-        }
-    },
-    "scripts": {
-        "test": "phpunit"
-    },
-    "config": {
-        "sort-packages": true
-    },
-    "minimum-stability": "stable",
-    "prefer-stable": true
+﻿{
+    "name":  "moe/laravel-image-pipeline",
+    "description":  "Pipeline kompresi \u0026 transformasi gambar untuk Laravel â€” preset-driven, queue-aware, multi-conversion. Dibuat oleh MOE (MindOfEmanizer).",
+    "type":  "library",
+    "license":  "MIT",
+    "keywords":  [
+                     "laravel",
+                     "image",
+                     "pipeline",
+                     "compression",
+                     "webp",
+                     "intervention",
+                     "moe"
+                 ],
+    "homepage":  "https://github.com/mindofemanizer/MOE-Laravel-Image-Pipeline",
+    "authors":  [
+                    {
+                        "name":  "MindOfEmanizer",
+                        "email":  "hello@mindofemanizer.com",
+                        "role":  "Developer"
+                    }
+                ],
+    "support":  {
+                    "issues":  "https://github.com/mindofemanizer/MOE-Laravel-Image-Pipeline/issues",
+                    "source":  "https://github.com/mindofemanizer/MOE-Laravel-Image-Pipeline"
+                },
+    "require":  {
+                    "php":  "^8.2",
+                    "illuminate/contracts":  "^11.0|^12.0|^13.0",
+                    "illuminate/support":  "^11.0|^12.0|^13.0",
+                    "illuminate/filesystem":  "^11.0|^12.0|^13.0",
+                    "illuminate/bus":  "^11.0|^12.0|^13.0",
+                    "intervention/image-laravel":  "^1.5|^4.0"
+                },
+    "require-dev":  {
+                        "orchestra/testbench":  "^9.0|^10.0",
+                        "mockery/mockery":  "^1.6",
+                        "pestphp/pest":  "^3.0"
+                    },
+    "autoload":  {
+                     "psr-4":  {
+                                   "Moe\\ImagePipeline\\":  "src/"
+                               }
+                 },
+    "autoload-dev":  {
+                         "psr-4":  {
+                                       "Moe\\ImagePipeline\\Tests\\":  "tests/"
+                                   }
+                     },
+    "extra":  {
+                  "laravel":  {
+                                  "providers":  [
+                                                    "Moe\\ImagePipeline\\ImagePipelineServiceProvider"
+                                                ],
+                                  "aliases":  {
+                                                  "MoeImage":  "Moe\\ImagePipeline\\Facades\\MoeImage"
+                                              }
+                              }
+              },
+    "scripts":  {
+                    "test":  "pest",
+                    "test-coverage":  "pest --coverage"
+                },
+    "config":  {
+                   "sort-packages":  true,
+                   "allow-plugins":  {
+                                         "pestphp/pest-plugin":  true
+                                     }
+               },
+    "minimum-stability":  "stable",
+    "prefer-stable":  true
 }
