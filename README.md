@@ -1,6 +1,6 @@
-﻿# MOE Laravel Image Pipeline
+# MOE Laravel Image Pipeline
 
-Pipeline kompresi & transformasi gambar untuk Laravel â€” preset-driven, queue-aware, multi-conversion. Dibuat oleh **MOE (MindOfEmanizer)**.
+Pipeline kompresi & transformasi gambar untuk Laravel — preset-driven, queue-aware, multi-conversion. Dibuat oleh **MOE (MindOfEmanizer)**.
 
 > Berhenti menulis ulang kode upload-resize-encode-watermark di setiap project Laravel. Gunakan ini.
 
@@ -112,4 +112,4 @@ Lihat [USAGE.md](./USAGE.md) untuk semua method, preset config, watermark, queue
 
 ## License
 
-MIT Â© MindOfEmanizer
+MIT © MindOfEmanizer

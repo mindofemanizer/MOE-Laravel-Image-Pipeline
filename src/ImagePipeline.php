@@ -286,7 +286,7 @@ class ImagePipeline
      * @param string $originalName
      * @param string $directory
      * @param array $opts
-     * @return string|array<int, string>
+     * @return string|array<string, string>
      * @throws \Moe\ImagePipeline\Exceptions\ImagePipelineException
      */
     protected function processSync(string $sourcePath, string $originalName, string $directory, array $opts): string|array
