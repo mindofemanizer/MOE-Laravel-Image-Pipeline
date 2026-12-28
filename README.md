@@ -38,7 +38,7 @@ Di `composer.json` project Laravel-mu:
 Lalu:
 
 ```bash
-composer require moe/laravel-image-pipeline:dev-main
+composer require moe/laravel-image-pipeline:^1.0
 ```
 
 Authentication ke private repo via `~/.composer/auth.json`:
@@ -106,7 +106,7 @@ Lihat [USAGE.md](./USAGE.md) untuk semua method, preset config, watermark, queue
 
 ## Requirements
 
-- PHP 8.2+
+- PHP 8.3+
 - Laravel 11 / 12 / 13
 - ext-gd atau ext-imagick (untuk Intervention Image)
 
